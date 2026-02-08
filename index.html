@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAV Accesorios</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#f3e0ff, #ffffff);
+    color: #5a2d82;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: #e4c7ff;
+}
+
+header h1 {
+    font-size: 2.5em;
+}
+
+.section {
+    padding: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.producto {
+    background: #f0dcff;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    background: #b56cff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #9b4de0;
+}
+
+.carrito {
+    background: #e8ccff;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    background: #d7b2ff;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2em;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>SAV ACCESORIOS</h1>
+    <p>Accesorios que hablan por ti</p>
+    <p><strong>📍 Solo en Maracaibo</strong></p>
+</header>
+
+<section class="section">
+<h2>Catálogo</h2>
+
+<div class="producto">Pulsera tejida - $2 <button onclick="agregar('Pulsera tejida',2)">Agregar</button></div>
+<div class="producto">Pulsera con pepitas - $3 <button onclick="agregar('Pulsera con pepitas',3)">Agregar</button></div>
+<div class="producto">Pulsera personalizada - $3 <button onclick="agregar('Pulsera personalizada',3)">Agregar</button></div>
+<div class="producto">Pulsera amistad (2-4 personas) - $3 <button onclick="agregar('Pulsera amistad',3)">Agregar</button></div>
+<div class="producto">Pulsera amistad (4-6 personas) - $4 <button onclick="agregar('Pulsera amistad grande',4)">Agregar</button></div>
+<div class="producto">Collar tejido - $3 <button onclick="agregar('Collar tejido',3)">Agregar</button></div>
+<div class="producto">Collar con pepitas - $4 <button onclick="agregar('Collar pepitas',4)">Agregar</button></div>
+<div class="producto">Llavero pequeño - $2 <button onclick="agregar('Llavero pequeño',2)">Agregar</button></div>
+<div class="producto">Llavero grande - $4 <button onclick="agregar('Llavero grande',4)">Agregar</button></div>
+<div class="producto">Llavero para celular - $4 <button onclick="agregar('Llavero celular',4)">Agregar</button></div>
+<div class="producto">Collar mascota - $3 <button onclick="agregar('Collar mascota',3)">Agregar</button></div>
+<div class="producto">Paquete sorpresa - $4 <button onclick="agregar('Paquete sorpresa',4)">Agregar</button></div>
+
+</section>
+
+<section class="section carrito">
+<h2>🛒 Carrito</h2>
+<ul id="lista"></ul>
+<p><strong>Total: $<span id="total">0</span></strong></p>
+<button onclick="enviarPedido()">Enviar pedido por Instagram</button>
+</section>
+
+<section class="section">
+<h2>Contacto</h2>
+<p>📍 Por las tardes en el Club Deportivo</p>
+<p>📱 Instagram: <a href="https://instagram.com/savaccesoriosmcbo" target="_blank">@savaccesoriosmcbo</a></p>
+</section>
+
+<footer class="footer">
+<p>Un accesorio, mil estilos ✨</p>
+</footer>
+
+<script>
+let carrito = [];
+let total = 0;
+
+function agregar(nombre, precio){
+    carrito.push({nombre, precio});
+    total += precio;
+    actualizar();
+}
+
+function actualizar(){
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+    carrito.forEach(p=>{
+        let li = document.createElement("li");
+        li.textContent = p.nombre + " - $" + p.precio;
+        lista.appendChild(li);
+    });
+    document.getElementById("total").textContent = total;
+}
+
+function enviarPedido(){
+    let mensaje = "Hola SAV Accesorios, quiero pedir:\n";
+    carrito.forEach(p=>{
+        mensaje += "- " + p.nombre + " ($" + p.precio + ")\n";
+    });
+    mensaje += "Total: $" + total;
+    let url = "https://instagram.com/savaccesoriosmcbo";
+    alert("Copia tu pedido y envíalo por Instagram:\n\n" + mensaje);
+    window.open(url,"_blank");
+}
+</script>
+
+</body>
+</html>
